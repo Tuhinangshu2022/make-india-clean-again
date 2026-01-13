@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Make India Clean Again</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial,
+          sans-serif;
+        line-height: 1.6;
+        color: #1a3d3d;
+      }
+
+      .header {
+        background: #0d4d3d;
+        color: white;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+
+      .header-links {
+        display: flex;
+        gap: 1.5rem;
+        font-size: 0.9rem;
+      }
+
+      .header-links a {
+        color: white;
+        text-decoration: none;
+        transition: opacity 0.3s;
+      }
+
+      .header-links a:hover {
+        opacity: 0.8;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #f5f9f5 0%, #e8f4e8 100%);
+        padding: 4rem 2rem;
+        text-align: center;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #0d4d3d;
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        color: #0d4d3d;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+      }
+
+      .hero-subtitle {
+        font-size: 1.1rem;
+        color: #2d5d5d;
+        margin-bottom: 2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 0.9rem 1.8rem;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+        border: none;
+      }
+
+      .btn-primary {
+        background: #0d4d3d;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #0a3d2d;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(13, 77, 61, 0.3);
+      }
+
+      .btn-secondary {
+        background: white;
+        color: #0d4d3d;
+        border: 2px solid #0d4d3d;
+      }
+
+      .btn-secondary:hover {
+        background: #0d4d3d;
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      .section {
+        padding: 4rem 2rem;
+      }
+
+      .section-light {
+        background: #f5f5ff;
+      }
+
+      .section-lighter {
+        background: #fafffe;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        text-align: center;
+        margin-bottom: 1rem;
+        color: #0d4d3d;
+      }
+
+      .section-text {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 3rem;
+        color: #2d5d5d;
+        line-height: 1.8;
+      }
+
+      .rules-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .rule-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+      }
+
+      .rule-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      }
+
+      .rule-icon {
+        width: 50px;
+        height: 50px;
+        background: #d4ff4d;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .rule-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+        color: #0d4d3d;
+      }
+
+      .rule-description {
+        color: #2d5d5d;
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+
+      .next-gen {
+        background: linear-gradient(135deg, #d4ff4d 0%, #b8e838 100%);
+        padding: 3rem 2rem;
+        border-radius: 24px;
+        text-align: center;
+        margin: 2rem 0;
+      }
+
+      .next-gen-title {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        color: #0d4d3d;
+      }
+
+      .join-section {
+        text-align: center;
+      }
+
+      .support-list {
+        list-style: none;
+        max-width: 500px;
+        margin: 2rem auto;
+        text-align: left;
+      }
+
+      .support-list li {
+        padding: 0.8rem 0;
+        padding-left: 2rem;
+        position: relative;
+        color: #2d5d5d;
+      }
+
+      .support-list li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #d4ff4d;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .hashtag {
+        color: #0d4d3d;
+        font-weight: 600;
+      }
+
+      .footer {
+        background: #0d4d3d;
+        color: white;
+        padding: 3rem 2rem 2rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h3 {
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+      }
+
+      .footer-section p,
+      .footer-section a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-section a:hover {
+        color: white;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+      }
+
+      .made-with {
+        text-align: right;
+        padding: 1rem 2rem;
+        font-size: 0.85rem;
+        color: #666;
+        background: #f5f9f5;
+      }
+
+      @media (max-width: 768px) {
+        .header {
+          padding: 1rem;
+        }
+
+        .header-links {
+          gap: 1rem;
+          font-size: 0.85rem;
+        }
+
+        .hero {
+          padding: 3rem 1.5rem;
+        }
+
+        .section {
+          padding: 3rem 1.5rem;
+        }
+
+        .rules-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-content {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .smooth-scroll {
+        scroll-behavior: smooth;
+      }
+    </style>
+  </head>
+  <body class="smooth-scroll">
+    <header class="header">
+      <div class="header-title">
+        <span>🍃</span>
+        <span>Make India Clean Again</span>
+      </div>
+      <nav class="header-links">
+        <a href="#rules">7 Rules</a>
+        <a href="#join">Join Movement</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span>🚀</span>
+          <span>A Movement Driven by People</span>
+        </div>
+        <h1>Make India Clean<br />Again</h1>
+        <p class="hero-subtitle">
+          A movement driven by people, powered by change. Be part of the
+          solution.
+        </p>
+        <div class="hero-buttons">
+          <a href="#rules" class="btn btn-primary">Read The 7 Golden Rules</a>
+          <a href="#join" class="btn btn-secondary">Join The Movement</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container">
+        <h2 class="section-title">Why This Matters</h2>
+        <p class="section-text">
+          Littering, neglect, and ignorance have polluted our streets,
+          neighborhoods, and our mindset.
+          <strong
+            >A cleaner India isn't a government job alone - it's a people's
+            revolution.</strong
+          >
+        </p>
+        <p class="section-text">
+          This site is your guide to making that change.
+        </p>
+      </div>
+    </section>
+
+    <section id="rules" class="section section-lighter">
+      <div class="container">
+        <h2 class="section-title">The 7 Golden Rules</h2>
+        <p class="section-text">
+          These rules are your toolkit. They're simple. They're powerful. And
+          they start with you.
+        </p>
+
+        <div class="rules-grid">
+          <div class="rule-card">
+            <div class="rule-icon">👤</div>
+            <h3 class="rule-title">Own Your Surroundings</h3>
+            <p class="rule-description">
+              Don't wait for someone else. Keep your street, locality, or
+              workplace clean. Lead by example.
+            </p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-icon">👥</div>
+            <h3 class="rule-title">Spread Awareness, Kindly</h3>
+            <p class="rule-description">
+              Talk to friends, family, and neighbors. Help them understand why
+              cleanliness matters. Use stories, not shame.
+            </p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-icon">💬</div>
+            <h3 class="rule-title">
+              Normalize Clean, Shame Dirty - Declare it as National Taboo
+            </h3>
+            <p class="rule-description">
+              It's time we stop accepting littering. Call it out - respectfully
+              but firmly. Make it socially unacceptable.
+            </p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-icon">🗑️</div>
+            <h3 class="rule-title">Use Two Bins - Always</h3>
+            <p class="rule-description">
+              Green for bio-degradable. Blue for non-biodegradable. It's simple
+              and powerful.
+            </p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-icon">💚</div>
+            <h3 class="rule-title">Take Pride in Cleanliness</h3>
+            <p class="rule-description">
+              Just like we feel proud of our culture, feel proud of keeping your
+              area clean. It reflects who we are.
+            </p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-icon">✅</div>
+            <h3 class="rule-title">
+              Hold Authorities Accountable - Name & Shame
+            </h3>
+            <p class="rule-description">
+              Raise complaints. File grievances. Don't stay silent if your area
+              is neglected. Demand action.
+            </p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-icon">♻️</div>
+            <h3 class="rule-title">Break the Behavior Loop</h3>
+            <p class="rule-description">
+              Cleanliness is not a one-time act; it's a behavioral revolution -
+              and you're a part of it. Every Week Introspection
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="next-gen">
+          <span
+            style="
+              display: inline-block;
+              padding: 0.4rem 1rem;
+              background: #0d4d3d;
+              color: white;
+              border-radius: 20px;
+              font-size: 0.85rem;
+              margin-bottom: 1rem;
+            "
+            >Bonus Rule</span
+          >
+          <h2 class="next-gen-title">Involve the Next Generation</h2>
+          <p>
+            Teach children about waste, hygiene, and responsibility. The future
+            starts with them.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="join" class="section section-light join-section">
+      <div class="container">
+        <h2 class="section-title">Join the Movement</h2>
+        <p class="section-text">
+          Do you believe India deserves to be clean again?
+        </p>
+        <h3 style="margin-bottom: 1rem; color: #0d4d3d">Show your support:</h3>
+        <ul class="support-list">
+          <li>Post a photo cleaning your area</li>
+          <li>Share these 7 rules</li>
+          <li>
+            Talk about it on social media using
+            <span class="hashtag">#MakeIndiaCleanAgain</span>
+          </li>
+        </ul>
+        <button class="btn btn-primary" onclick="shareMovement()">
+          📱 Share This Movement
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Make India Clean Again</h3>
+          <p>
+            A public-driven initiative. No political or commercial motive. Just
+            change.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Movement</h3>
+          <a href="#rules">7 Golden Rules</a>
+          <a href="#join">Join Movement</a>
+        </div>
+        <div class="footer-section">
+          <h3>Connect</h3>
+          <a
+            href="makeindiacleanagain@gmail.com "
+            onclick="alert('Email: makeindiacleanagain@gmail.com'); return false;"
+            >Email Us</a
+          >
+          <a
+            href="makeindiacleanagain.org"
+            onclick="alert('Visit our website'); return false;"
+            >Website</a
+          >
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 Make India Clean Again. All rights reserved.
+      </div>
+    </footer>
+
+    <script>
+      // Smooth scroll for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Share movement function
+      function shareMovement() {
+        const shareText =
+          "Join the #MakeIndiaCleanAgain movement! Let's make our nation clean, one step at a time. 🇮🇳🍃";
+
+        if (navigator.share) {
+          navigator
+            .share({
+              title: "Make India Clean Again",
+              text: shareText,
+              url: window.location.href,
+            })
+            .catch(() => {
+              fallbackShare(shareText);
+            });
+        } else {
+          fallbackShare(shareText);
+        }
+      }
+
+      function fallbackShare(text) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text + " " + window.location.href);
+          alert("Link copied to clipboard! Share it on social media.");
+        } else {
+          alert("Share this message:\n\n" + text);
+        }
+      }
+
+      // Add animation on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".rule-card").forEach((card) => {
+        card.style.opacity = "0";
+        card.style.transform = "translateY(20px)";
+        card.style.transition = "all 0.6s ease-out";
+        observer.observe(card);
+      });
+    </script>
+  </body>
+</html>
